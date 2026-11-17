@@ -292,13 +292,33 @@ p.section-intro:last-child {
     gap: 70px;
 }
 
-#about-img {
-    margin-left: auto;
-    max-width: 50%;
+.counselling-room {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    flex: 0 0 42%;
+    align-self: flex-start;
+    margin: 0;
 }
 
-.about .wrap div img {
-    height: auto;
+.counselling-room img {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.counselling-room img:not(:first-child) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.counselling-room img:first-child,
+.counselling-room figcaption {
+    grid-column: 1 / -1;
+}
+
+.counselling-room figcaption {
+    color: var(--muted);
 }
 
 /* services */
@@ -587,9 +607,11 @@ footer a:hover {
         gap: 20px;
     }
 
-    #about-img {
-        margin: auto;
-        width: 150px;
+    .counselling-room {
+        flex: none;
+        width: 100%;
+        max-width: 32rem;
+        margin-inline: auto;
     }
 
     .contact-card {
